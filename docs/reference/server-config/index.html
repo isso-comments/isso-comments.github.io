@@ -414,6 +414,7 @@ below, the commenter is shown an explanatory message in the comment form.</p>
 <span class="na">require-author</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">false</span>
 <span class="na">require-email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">false</span>
 <span class="na">website-field</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">honeypot-field</span><span class="w"> </span><span class="o">=</span>
 </pre></div>
 </div>
 <dl>
@@ -444,6 +445,19 @@ performed on the provided value.</p>
 <dt>website-field</dt><dd><p>Whether to show the website input field in the comment form. Set to
 <code class="docutils literal notranslate"><span class="pre">false</span></code> to hide the website field entirely (no CSS hacks needed).</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">true</span></code></p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 0.14.1.</span></p>
+</div>
+</dd>
+<dt>honeypot-field</dt><dd><p>Name of an extra comment-form field that real users never fill in:
+bots that blindly populate every input tend to fill it. Submissions with
+a non-empty value in this field are rejected with <code class="docutils literal notranslate"><span class="pre">403</span></code> and reason
+<code class="docutils literal notranslate"><span class="pre">wrong-input</span></code> and logged at <code class="docutils literal notranslate"><span class="pre">INFO</span></code> level. Pick a legit-sounding name,
+e.g. <code class="docutils literal notranslate"><span class="pre">company</span></code>.
+Only letters, digits and underscores are accepted.
+Invalid values disable the check with a warning. Empty disables the
+check.</p>
+<p>Default: empty (disabled)</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.14.1.</span></p>
 </div>
